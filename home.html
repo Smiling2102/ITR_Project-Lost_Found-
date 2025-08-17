@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">Campus Lost & Found</h1>
+    </div>
+
+    <div class="buttons">
+    <a href="{{ url_for('form_lost') }}" class="btn">Report Lost Item</a>
+    <a href="{{ url_for('form_found') }}" class="btn">Report Found Item</a>
+    <a href="{{ url_for('lost') }}" class="btn">View Lost Items</a>
+    <a href="{{ url_for('found') }}" class="btn">View Found Items</a>
+    <a href="{{ url_for('update') }}" class="btn">Claim/Update Item</a> <!-- New Button -->
+</div>
+
+
+    <div class="footer">
+        Made by Your Name
+    </div>
+</body>
+</html>

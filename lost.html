@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lost Items</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lost_found.css') }}">
+    <script src="{{ url_for('static', filename='js/search.js') }}" defer></script>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">Lost Items</h1>
+        <a href="{{ url_for('home') }}" class="back-btn">Back to Home</a>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search Lost Items...">
+    </div>
+
+    <div class="item-container" id="itemContainer">
+        {% for item in items %}
+        <div class="card">
+            {% if item[6] %}
+            <img class="card-img" src="{{ url_for('static', filename='images/' + item[6]) }}" alt="Photo">
+            {% else %}
+            <img class="card-img" src="{{ url_for('static', filename='images/default.png') }}" alt="Photo">
+            {% endif %}
+            <h3 class="card-title">{{ item[1] }}</h3>
+            <p class="card-desc">{{ item[2] }}</p>
+            <p class="card-meta">Location: {{ item[4] }} | Date: {{ item[5] }}</p>
+            <span class="status {% if item[10]=='Still Lost' %}lost{% else %}claimed{% endif %}">{{ item[10] }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

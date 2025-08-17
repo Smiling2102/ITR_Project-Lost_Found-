@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Lost Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/form.css') }}">
+    <script>
+        function validatePin(input){
+            if(input.value.length > 4){
+                input.value = input.value.slice(0,4);
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">Report Lost Item</h1>
+        <a href="{{ url_for('home') }}" class="back-btn">Back to Home</a>
+    </div>
+
+    <div class="form-container">
+        <form action="{{ url_for('submit_lost') }}" method="POST" enctype="multipart/form-data">
+            <label>Item Name:</label>
+            <input type="text" name="name" class="input-field" required>
+
+            <label>Description:</label>
+            <textarea name="description" class="textarea-field" required></textarea>
+
+            <label>Category:</label>
+            <input type="text" name="category" class="input-field" required>
+
+            <label>Location:</label>
+            <input type="text" name="location" class="input-field" required>
+
+            <label>Date Lost:</label>
+            <input type="date" name="date" class="input-field" required>
+
+            <label>Upload Photo:</label>
+            <input type="file" name="photo" class="input-field">
+
+            <label>Email:</label>
+            <input type="email" name="email" class="input-field" required>
+
+            <label>4-digit PIN:</label>
+            <input type="text" name="pin" maxlength="4" oninput="validatePin(this)" class="input-field" required>
+
+            <input type="submit" value="Report Lost Item" class="submit-btn">
+        </form>
+    </div>
+</body>
+</html>

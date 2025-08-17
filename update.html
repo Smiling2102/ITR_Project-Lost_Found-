@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Claim / Update Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/form.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">Claim / Update Item</h1>
+        <a href="{{ url_for('home') }}" class="back-btn">Back to Home</a>
+    </div>
+
+    <div class="form-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('update') }}" method="POST">
+            <label>Enter 4-digit PIN:</label>
+            <input type="text" name="pin" maxlength="4" class="input-field" required>
+
+            <input type="submit" value="Claim Item" class="submit-btn">
+        </form>
+    </div>
+</body>
+</html>
